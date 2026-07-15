@@ -1,0 +1,22 @@
+{
+  "name": "Grace and Truth Fellowship Houston",
+  "short_name": "GraceTruth",
+  "description": "Fictional Evangelical Church Sample in Houston, TX",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme-color": "#1e3a8a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

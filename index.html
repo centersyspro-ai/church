@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace & Truth Fellowship | Houston, TX</title>
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#1e3a8a">
+    <link rel="apple-touch-icon" href="https://via.placeholder.com/192">
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #1e293b;
+            --secondary: #b45309;
+            --accent: #25d366;
+            --bg-light: #f8fafc;
+            --bg-muted: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--primary);
+            padding: 1.2rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-area h1 {
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-area span {
+            color: #fbbf24;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: #f1f5f9;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #fbbf24;
+        }
+
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(30, 58, 138, 0.7)), url('https://images.unsplash.com/photo-1447069387593-a5de0862481e?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 65vh;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1.5rem;
+        }
+
+        .hero-banner h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-banner p {
+            font-size: 1.25rem;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-cta {
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-cta:hover {
+            background-color: #92400e;
+            transform: translateY(-2px);
+        }
+
+        /* Global Sections */
+        section {
+            padding: 6rem 1.5rem;
+        }
+
+        .section-container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .title-centered {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .title-centered h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .title-centered p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Section: Beliefs (NEW) */
+        .beliefs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .belief-card {
+            padding: 2rem;
+            background: var(--bg-light);
+            border-left: 5px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        .belief-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        /* Section: Pastor Profile */
+        .pastor-section {
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .pastor-card-img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .pastor-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .pastor-info h4 {
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Section: Service Times */
+        .grid-schedules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card-time {
+            background-color: var(--bg-light);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border-bottom: 4px solid #cbd5e1;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card-time:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .card-time i {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .card-time h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .card-time ul {
+            list-style: none;
+        }
+
+        .card-time li {
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+
+        /* Section: Ministries (NEW) */
+        .ministries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .ministry-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .ministry-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .ministry-content {
+            padding: 1.5rem;
+        }
+
+        .ministry-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* Section: Sermons/Media (NEW) */
+        .sermons-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .featured-video {
+            background: #000;
+            border-radius: 8px;
+            aspect-ratio: 16/9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&q=80&w=800') center/cover;
+        }
+
+        .play-icon {
+            font-size: 4rem;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .play-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .sermon-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sermon-item {
+            padding: 1rem;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sermon-item:hover {
+            background: var(--bg-light);
+        }
+
+        .sermon-item i {
+            color: var(--secondary);
+        }
+
+        /* Section: Connect & Prayer Form (NEW) */
+        .connect-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .prayer-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        /* Location Layout */
+        .location-box {
+            background-color: var(--bg-light);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .map-frame {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Floating Actions System */
+        .floating-triggers {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .trigger-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.4rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .trigger-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .trigger-whatsapp {
+            background-color: var(--accent);
+        }
+
+        .trigger-install {
+            background-color: #fbbf24;
+            color: #0f172a;
+            display: none; 
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 3rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 900px) {
+            .pastor-section, .connect-grid, .sermons-layout {
+                grid-template-columns: 1fr;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                padding: 1rem 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+            nav.active {
+                display: flex;
+            }
+            nav a {
+                margin: 0.8rem 0;
+                font-size: 1.1rem;
+            }
+            .hero-banner h2 {
+                font-size: 2.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>Grace & Truth <span>Fellowship</span></h1>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+        <nav id="navbar">
+            <a href="#about">Our Beliefs</a>
+            <a href="#leadership">Leadership</a>
+            <a href="#schedules">Services</a>
+            <a href="#ministries">Ministries</a>
+            <a href="#sermons">Sermons</a>
+            <a href="#connect">Connect</a>
+        </nav>
+    </header>
+
+    <div class="hero-banner">
+        <h2>Preaching Christ, Serving Houston</h2>
+        <p>Welcome to a multicultural community dedicated to growing together in faith, grace, and worship in the heart of Texas.</p>
+        <a href="#schedules" class="btn-cta">Plan Your Visit</a>
+    </div>
+
+    <!-- NEW SECTION: Our Beliefs -->
+    <section id="about" class="section-container">
+        <div class="title-centered">
+            <h2>What We Believe</h2>
+            <p>Our foundational doctrinal pillars rooted safely in the Scriptures.</p>
+        </div>
+        <div class="beliefs-grid">
+            <div class="belief-card">
+                <h3>The Bible</h3>
+                <p>We believe the Holy Scriptures to be the inspired, infallible, and absolute authoritative Word of God for faith and life.</p>
+            </div>
+            <div class="belief-card">
+                <h3>The Trinity</h3>
+                <p>We believe in one God, eternally existing in three distinct persons: Father, Son, and Holy Spirit.</p>
+            </div>
+            <div class="belief-card">
+                <h3>Grace & Salvation</h3>
+                <p>We believe that salvation is a gift from God, received solely through personal faith in Jesus Christ and His sacrifice.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Leadership / Pastor -->
+    <section id="leadership" style="background-color: var(--bg-light);">
+        <div class="section-container pastor-section">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400" alt="Pastor Marcus Thorne" class="pastor-card-img">
+            <div class="pastor-info">
+                <h4>Welcome to Our Church</h4>
+                <h3>Pastor Marcus Thorne</h3>
+                <p>“We are thrilled to welcome you to Grace & Truth Fellowship. Our mission is to anchor lives in the uncompromised Word of God while building a family that impacts the greater Houston area. No matter where you are on your spiritual journey, there is a place for you here to thrive, connect, and serve.”</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Core Schedules -->
+    <section id="schedules">
+        <div class="section-container">
+            <div class="title-centered">
+                <h2>Weekly Gathering Times</h2>
+                <p>Join us throughout the week for prayer, study, and corporate fellowship.</p>
+            </div>
+            
+            <div class="grid-schedules">
+                <!-- Prayer Days -->
+                <div class="card-time">
+                    <i class="fa-solid fa-hands-praying"></i>
+                    <h3>Prayer & Intercession</h3>
+                    <ul>
+                        <li><strong>Wednesday Evenings</strong></li>
+                        <li>7:00 PM — Midweek Prayer</li>
+                        <li><strong>Friday Mornings</strong></li>
+                        <li>6:30 AM — Dawn Intercession</li>
+                    </ul>
+                </div>
+
+                <!-- Kids Catechism -->
+                <div class="card-time">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                    <h3>Children's Catechism</h3>
+                    <ul>
+                        <li><strong>Saturdays</strong></li>
+                        <li>09:30 AM to 11:00 AM</li>
+                        <li>Foundations of Faith classes grouped by ages (4 to 12).</li>
+                    </ul>
+                </div>
+
+                <!-- Sunday Services -->
+                <div class="card-time">
+                    <i class="fa-solid fa-users-rectangle"></i>
+                    <h3>Sunday Worship</h3>
+                    <ul>
+                        <li><strong>08:30 AM Service</strong></li>
+                        <li>Dedicated to Seniors & Traditional Hymns</li>
+                        <li><strong>10:30 AM Service</strong></li>
+                        <li>General Worship & Full Children's Ministry</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Ministries -->
+    <section id="ministries" style="background-color: var(--bg-light);">
+        <div class="section-container">
+            <div class="title-centered">
+                <h2>Our Ministries</h2>
+                <p>Get involved, grow spiritually, and find your place in the family.</p>
+            </div>
+            <div class="ministries-grid">
+                <div class="ministry-card">
+                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&q=80&w=400" alt="Youth" class="ministry-img">
+                    <div class="ministry-content">
+                        <h3>Youth Ministry</h3>
+                        <p>Empowering the next generation (Ages 13-18) to live boldly for Christ through fellowship and truth.</p>
+                    </div>
+                </div>
+                <div class="ministry-card">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=400" alt="Women" class="ministry-img">
+                    <div class="ministry-content">
+                        <h3>Women's Ministry</h3>
+                        <p>Connecting women through dynamic Bible studies, prayer networks, and seasonal retreat events.</p>
+                    </div>
+                </div>
+                <div class="ministry-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400" alt="Men" class="ministry-img">
+                    <div class="ministry-content">
+                        <h3>Men's Fellowship</h3>
+                        <p>Building strong godly character, accountability, and spiritual leadership among men.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Sermons / Media Player UI -->
+    <section id="sermons">
+        <div class="section-container">
+            <div class="title-centered">
+                <h2>Latest Media & Sermons</h2>
+                <p>Catch up on recent teachings if you missed our live broadcasts.</p>
+            </div>
+            <div class="sermons-layout">
+                <div class="featured-video">
+                    <i class="fa-regular fa-circle-play play-icon"></i>
+                    <div style="position: absolute; bottom: 15px; left: 15px; text-shadow: 1px 1px 3px black;">
+                        <span style="background: var(--secondary); padding: 2px 8px; font-size: 0.8rem; border-radius:3px;">LATEST</span>
+                        <h4 style="margin-top: 5px;">Walking by Faith in Difficult Seasons</h4>
+                    </div>
+                </div>
+                <div class="sermon-list">
+                    <div class="sermon-item">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <div>
+                            <h5 style="font-weight: 600;">The Power of Persistent Prayer</h5>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Audio • July 5, 2026</span>
+                        </div>
+                    </div>
+                    <div class="sermon-item">
+                        <i class="fa-solid fa-video"></i>
+                        <div>
+                            <h5 style="font-weight: 600;">Foundations of Grace (Part 3)</h5>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Video • June 28, 2026</span>
+                        </div>
+                    </div>
+                    <div class="sermon-item">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <div>
+                            <h5 style="font-weight: 600;">Living Clean in a Digital World</h5>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Audio • June 21, 2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Connect / Prayer Form & Map -->
+    <section id="connect" style="background-color: var(--bg-muted);">
+        <div class="section-container">
+            <div class="title-centered">
+                <h2>Connect With Us</h2>
+                <p>Submit a prayer request or send a quick message to our administration desk.</p>
+            </div>
+            <div class="connect-grid">
+                <div class="prayer-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary);">Prayer Request / Contact</h3>
+                    <form onsubmit="event.preventDefault(); alert('Sample Submission Received!');">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="johndoe@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>How can we pray for you?</label>
+                            <textarea rows="4" placeholder="Your request details here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+                <div>
+                    <div class="location-box" style="background: white; border: 1px solid #e2e8f0; text-align: left;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;"><i class="fa-solid fa-church"></i> Sanctuary Location</h4>
+                        <p style="font-size: 0.95rem; color: var(--text-muted);"><i class="fa-solid fa-map-pin" style="color: var(--secondary); margin-right: 8px;"></i> 1201 Louisiana St, Houston, TX 77002, United States</p>
+                    </div>
+                    <div class="map-frame">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3463.7077659550346!2d-95.36569168489151!3d29.757187981988898!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8640b16c52a0d1b5%3A0x6b4fb1a7df75bfad!2s712%20Fannin%20St%2C%20Houston%2C%20TX%2077002!5e0!3m2!1sen!2sus!4v1680000000000!5m2!1sen!2sus" width="100%" height="315" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Action Components Container -->
+    <div class="floating-triggers">
+        <button id="pwaInstallTrigger" class="trigger-btn trigger-install" title="Install App">
+            <i class="fa-solid fa-arrow-down-to-line"></i>
+        </button>
+        <a href="https://wa.me/15558889900" class="trigger-btn trigger-whatsapp" target="_blank" rel="noopener noreferrer" title="Contact Church Staff">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <footer>
+        <p>© 2026 Grace & Truth Fellowship • Houston, Texas • All Sample Data Declared Fictional.</p>
+    </footer>
+
+    <!-- Strict Relative Scope PWA JavaScript Block -->
+    <script>
+        // Mobile Navbar Toggle Logic
+        const menuToggle = document.getElementById('menuToggle');
+        const navbar = document.getElementById('navbar');
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+        });
+        // Close menu when link clicked on mobile
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => navbar.classList.remove('active'));
+        });
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('SW successfully bound inside scope:', reg.scope))
+                    .catch(err => console.log('SW scoping validation failed:', err));
+            });
+        }
+
+        // Installation Prompt State Handler
+        let capturePrompt;
+        const installTrigger = document.getElementById('pwaInstallTrigger');
+
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            capturePrompt = event;
+            installTrigger.style.display = 'flex'; 
+        });
+
+        installTrigger.addEventListener('click', async () => {
+            if (capturePrompt) {
+                capturePrompt.prompt();
+                const { outcome } = await capturePrompt.userChoice;
+                console.log(`PWA Installation Choice: ${outcome}`);
+                capturePrompt = null;
+                installTrigger.style.display = 'none';
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            console.log('PWA application verified as installed.');
+            installTrigger.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
